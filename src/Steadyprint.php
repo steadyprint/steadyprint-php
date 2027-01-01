@@ -77,10 +77,19 @@ final class Steadyprint
             $wait = (int) ($answered['retry-after'] ?? 1);
             $mayRetry = in_array($status, [429, 503], true) && $attempt < $this->retries;
             if (!$mayRetry || $wait > self::LONGEST_WAIT) {
-                throw new SteadyprintException($status, $content, $accessibility);
+                throw new SteadyprintException($status, self::message($content), $accessibility);
             }
             sleep($wait);
         }
+    }
+
+    /** The sentence in a refusal: the service answers with it as it is, the gateway before it as `{"message": ...}`. */
+    private static function message(string $body): string
+    {
+        $answer = json_decode($body, true);
+        $message = is_array($answer) ? $answer['message'] ?? null : null;
+
+        return is_string($message) ? $message : $body;
     }
 
     /**

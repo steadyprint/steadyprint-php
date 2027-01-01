@@ -105,6 +105,20 @@ final class SteadyprintTest extends TestCase
         self::assertSame(['/v1/render?variant=ua-1&strict=true'], array_column($this->requests(), 'url'));
     }
 
+    public function testARefusalOfTheGatewayIsItsSentenceWithoutTheJsonAroundIt(): void
+    {
+        $sentence = 'Access denied due to invalid subscription key.';
+        $others = ['', 'null', '[1]', '{"message": 1}', '{'];
+        $client = $this->client([
+            [401, [], json_encode(['statusCode' => 401, 'message' => $sentence])],
+            ...array_map(static fn (string $body) => [400, [], $body], $others),
+        ]);
+        self::assertSame("401: $sentence", $this->failure(static fn () => $client->render(''))->getMessage());
+        foreach ($others as $body) {
+            self::assertSame("400: $body", $this->failure(static fn () => $client->render(''))->getMessage());
+        }
+    }
+
     public function testSendsAgainWhenTheServiceIsFull(): void
     {
         $full = [503, ['Retry-After' => '0'], 'full'];
