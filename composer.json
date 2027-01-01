@@ -1,0 +1,13 @@
+{
+    "name": "steadyprint/steadyprint",
+    "description": "Client for Steadyprint, the HTML to PDF API: PDF/A, PDF/UA, Factur-X, ZUGFeRD and XRechnung",
+    "keywords": ["html-to-pdf", "pdf", "pdf-a", "pdf-ua", "accessibility", "factur-x", "zugferd", "xrechnung", "e-invoice"],
+    "homepage": "https://steadyprint.eu",
+    "license": "MIT",
+    "authors": [{ "name": "Bredholt Steadyprint", "email": "support@steadyprint.eu" }],
+    "require": { "php": ">=8.1", "ext-curl": "*" },
+    "require-dev": { "phpunit/phpunit": "^10.5" },
+    "autoload": { "psr-4": { "Steadyprint\\": "src/" } },
+    "autoload-dev": { "psr-4": { "Steadyprint\\Tests\\": "tests/" } },
+    "scripts": { "test": "phpunit --colors=never tests" }
+}
