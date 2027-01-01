@@ -4,8 +4,6 @@ The PHP client for [Steadyprint](https://steadyprint.eu), an API that turns HTML
 PDF/A for archives, PDF/UA for accessibility, and Factur-X, ZUGFeRD and XRechnung e-invoices. It has no
 dependencies.
 
-**Not on Packagist yet.** When it is, this installs it:
-
 ```
 composer require steadyprint/steadyprint
 ```
